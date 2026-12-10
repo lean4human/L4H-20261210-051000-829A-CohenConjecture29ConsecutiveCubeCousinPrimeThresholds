@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051000-829A-CohenConjecture29ConsecutiveCubeCousinPrimeThresholds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $n>1$, $C(n)\\ge 2$. For every positive integer $k$, there is a positive integer threshold $N(k)$ such that $C(n)\\ge k$ for every $n\\ge N(k)$. The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+          "title": "Cousin-prime pairs between consecutive cubes (Cohen’s Conjecture 29)",
+          "value": "The conjecture makes both qualitative and explicit quantitative predictions about consecutive prime pairs of gap four in cubic intervals. The complete statement lets a single counterexample test a concrete threshold while retaining the two general assertions."
+        },
+        "zh": {
+          "statement": "对每个 $n>1$，有 $C(n)\\ge 2$。对每个正整数 $k$，存在正整数阈值 $N(k)$，使得对每个 $n\\ge N(k)$ 都有 $C(n)\\ge k$。猜想还指定了下列阈值，每个阈值都须满足这一计数下界。\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+          "title": "相邻立方数之间的表亲素数对（Cohen 猜想 29）",
+          "value": "该猜想对相邻立方数之间间距为 4 的相邻素数对提出了总体存在性与增长断言，并给出具体的定量阈值。完整题面保留两条总体断言，也允许用一个反例检验具体阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joel E. Cohen"
+        ],
+        "locator": "Journal of Integer Sequences 28 (2025), Article 25.4.7, §2.5, printed and PDF p. 18, Conjecture 29 and the immediately preceding definition and count sequence.",
+        "path": "README.md",
+        "prior_credit": "Joel E. Cohen posed the conjecture and tabulated seven cousin-prime pairs for n = 12 on the same page. His printed N(8) = 12 clause requires at least eight pairs at n = 12, so that count gives a counterexample to the full conjecture. TrureTuring contributors certified the count and formalized the refutation in result29.",
+        "revision": "edd192d25258d8d650d5e55176b07e683a8cfb2b",
+        "sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951"
+      },
+      "state": "preparing",
+      "target_digest": "b135b7cfe40d92d76c5c22c81714c2e3865ab6563431866a70a6b606b6b1dfca"
+    }
+  }
 }
