@@ -24,6 +24,30 @@
           "value": "该猜想对相邻立方数之间间距为 4 的相邻素数对提出了总体存在性与增长断言，并给出具体的定量阈值。完整题面保留两条总体断言，也允许用一个反例检验具体阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The cube endpoints are strict, the uniform bound starts at n = 2, and equality is included at each cutoff. Cohen lists seven qualifying pairs at n = 12.",
+        "correspondence": {
+          "conclusion": "The first bound is at least two pairs, the eventual bound is at least k pairs, and each printed cutoff requires its own lower bound throughout the associated tail.",
+          "correspondence": "The filtered finset cardinality gives C(n). The two general sentences and all ten printed cutoffs map to the twelve conjuncts of the frozen target.",
+          "definitions": "The source counts pairs of consecutive primes separated by four, both strictly inside the interval between successive cubes.",
+          "hypotheses": "The first clause requires n > 1. The second takes positive k and quantifies over all n at or beyond a threshold. The ten additional guards use the printed cutoffs.",
+          "reviewer": "site-review-t7tx_LWUSG2th9CIYDbn95CFxAJ5-w3kwe5xZijfcpw",
+          "scope": "The target is the complete positive statement of Conjecture 29. The cited upstream theorem refutes its conjunction. Conjecture 31 states a distinct asymptotic claim.",
+          "source_statement": "Cohen’s published Conjecture 29 in §2.5 on page 18 comprises two general assertions and ten specified sufficient cutoffs."
+        },
+        "dependencies": "The frozen target uses Mathlib natural primality, interval finsets, filtering and cardinality. The fixed TrureTuring declaration supplies the separate refutation.",
+        "domains": "Page 2 defines natural numbers as positive. Lean uses ℕ with guards and a threshold witness that can be increased to max(1, N).",
+        "evidence": {
+          "audit_sha256": "b1ba4789397165f05ed327508c1f50d6abb77f49ec74936134265ac5ccf5c05a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47a546de9ff7dc610b7910ce5e7a0625d2a25ee582d177c1ff4f9f91f33216c6"
+        },
+        "nonvacuity": "The uniform assertion and each printed cutoff apply at their own lower endpoint. Each eventual-growth witness defines an infinite tail of positive indices.",
+        "preparer": "site-publication-edd192d25258d8d650d5e55176b07e683a8cfb2b",
+        "reviewer": "site-review-t7tx_LWUSG2th9CIYDbn95CFxAJ5-w3kwe5xZijfcpw",
+        "source_sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951",
+        "target_digest": "b135b7cfe40d92d76c5c22c81714c2e3865ab6563431866a70a6b606b6b1dfca"
+      },
       "source": {
         "authors": [
           "Joel E. Cohen"
@@ -34,7 +58,7 @@
         "revision": "edd192d25258d8d650d5e55176b07e683a8cfb2b",
         "sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b135b7cfe40d92d76c5c22c81714c2e3865ab6563431866a70a6b606b6b1dfca"
     }
   }
