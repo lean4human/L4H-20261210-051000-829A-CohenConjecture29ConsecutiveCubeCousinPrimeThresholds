@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(n)$ be the number of primes $p$ such that $p+4$ is prime, no prime lies strictly between $p$ and $p+4$, and $n^3<p<p+4<(n+1)^3$. Thus $C(n)$ counts pairs of consecutive primes with gap $4$ inside the open interval $(n^3,(n+1)^3)$. All indices and thresholds in the statement are positive integers.",
+      "id": "cousin-pair-count",
+      "lean_fragment": "def Cohen29Target.cousinPairCount (n : ℕ) : ℕ :=\n  ((Finset.Ico (n ^ 3 + 1) ((n + 1) ^ 3)).filter\n    (fun p => p + 4 < (n + 1) ^ 3 ∧ Nat.Prime p ∧ Nat.Prime (p + 4) ∧\n      ¬ Nat.Prime (p + 1) ∧ ¬ Nat.Prime (p + 2) ∧ ¬ Nat.Prime (p + 3))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Original statement\n\nFor every $n>1$, $C(n)\\ge 2$.",
+      "id": "uniform-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ n, 2 ≤ n → 2 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, there is a positive integer threshold $N(k)$ such that $C(n)\\ge k$ for every $n\\ge N(k)$.",
+      "id": "eventual-growth",
+      "lean_fragment": "(∀ k, 1 ≤ k → ∃ N, ∀ n, N ≤ n → k ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-1",
+      "lean_fragment": "(∀ n, 2 ≤ n → 1 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-2",
+      "lean_fragment": "(∀ n, 2 ≤ n → 2 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-3",
+      "lean_fragment": "(∀ n, 8 ≤ n → 3 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-4",
+      "lean_fragment": "(∀ n, 9 ≤ n → 4 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-5",
+      "lean_fragment": "(∀ n, 9 ≤ n → 5 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-6",
+      "lean_fragment": "(∀ n, 9 ≤ n → 6 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-7",
+      "lean_fragment": "(∀ n, 9 ≤ n → 7 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-8",
+      "lean_fragment": "(∀ n, 12 ≤ n → 8 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-9",
+      "lean_fragment": "(∀ n, 12 ≤ n → 9 ≤ Cohen29Target.cousinPairCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "id": "threshold-10",
+      "lean_fragment": "(∀ n, 12 ≤ n → 10 ≤ Cohen29Target.cousinPairCount n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-edd192d25258d8d650d5e55176b07e683a8cfb2b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target preserves both general assertions and all ten specified cutoffs. Cohen’s count of seven at n = 12 contradicts the printed cutoff for eight pairs.",
+      "credit": "Joel E. Cohen states the conjecture and publishes the counts on page 18. TrureTuring contributors certify the count and formalize the refutation in result29.",
+      "motivation": "Cubic intervals give a concrete setting for quantitative conjectures about pairs of consecutive primes with a prescribed gap.",
+      "statement": "For every $n>1$, $C(n)\\ge 2$. For every positive integer $k$, there is a positive integer threshold $N(k)$ such that $C(n)\\ge k$ for every $n\\ge N(k)$. The conjecture specifies the following thresholds, each required to satisfy this bound.\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "title": "Cousin-prime pairs between consecutive cubes (Cohen’s Conjecture 29)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标保留两条一般断言和原印的十个阈值。Cohen 列出的第 12 项计数为 7，与至少八对的阈值矛盾。",
+      "credit": "Joel E. Cohen 在论文第 18 页提出猜想并列出计数。TrureTuring 贡献者在 result29 中认证该计数并给出形式化否证。",
+      "motivation": "相邻立方数之间的区间为研究固定间距的相邻素数对提供了具体的定量问题。",
+      "statement": "对每个 $n>1$，有 $C(n)\\ge 2$。对每个正整数 $k$，存在正整数阈值 $N(k)$，使得对每个 $n\\ge N(k)$ 都有 $C(n)\\ge k$。猜想还指定了下列阈值，每个阈值都须满足这一计数下界。\n\n$$\n\\begin{aligned}\nN(1)&=N(2)=2, & N(3)&=8,\\\\\nN(4)&=N(5)=N(6)=N(7)=9, & N(8)&=N(9)=N(10)=12.\n\\end{aligned}\n$$",
+      "title": "相邻立方数之间的表亲素数对（Cohen 猜想 29）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051000-829A-CohenConjecture29ConsecutiveCubeCousinPrimeThresholds",
+  "review_scope": {
+    "boundary_cases": "The cube endpoints are strict, the uniform bound starts at n = 2, and equality is included at each cutoff. Cohen lists seven qualifying pairs at n = 12.",
+    "correspondence": {
+      "conclusion": "The first bound is at least two pairs, the eventual bound is at least k pairs, and each printed cutoff requires its own lower bound throughout the associated tail.",
+      "correspondence": "The filtered finset cardinality gives C(n). The two general sentences and all ten printed cutoffs map to the twelve conjuncts of the frozen target.",
+      "definitions": "The source counts pairs of consecutive primes separated by four, both strictly inside the interval between successive cubes.",
+      "hypotheses": "The first clause requires n > 1. The second takes positive k and quantifies over all n at or beyond a threshold. The ten additional guards use the printed cutoffs.",
+      "reviewer": "site-review-t7tx_LWUSG2th9CIYDbn95CFxAJ5-w3kwe5xZijfcpw",
+      "scope": "The target is the complete positive statement of Conjecture 29. The cited upstream theorem refutes its conjunction. Conjecture 31 states a distinct asymptotic claim.",
+      "source_statement": "Cohen’s published Conjecture 29 in §2.5 on page 18 comprises two general assertions and ten specified sufficient cutoffs."
+    },
+    "dependencies": "The frozen target uses Mathlib natural primality, interval finsets, filtering and cardinality. The fixed TrureTuring declaration supplies the separate refutation.",
+    "domains": "Page 2 defines natural numbers as positive. Lean uses ℕ with guards and a threshold witness that can be increased to max(1, N).",
+    "nonvacuity": "The uniform assertion and each printed cutoff apply at their own lower endpoint. Each eventual-growth witness defines an infinite tail of positive indices.",
+    "preparer": "site-publication-edd192d25258d8d650d5e55176b07e683a8cfb2b",
+    "reviewer": "site-review-t7tx_LWUSG2th9CIYDbn95CFxAJ5-w3kwe5xZijfcpw",
+    "source_sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951",
+    "target_digest": "b135b7cfe40d92d76c5c22c81714c2e3865ab6563431866a70a6b606b6b1dfca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel E. Cohen"
+    ],
+    "locator": "Journal of Integer Sequences 28 (2025), Article 25.4.7, §2.5, printed and PDF p. 18, Conjecture 29 and the immediately preceding definition and count sequence.",
+    "path": "README.md",
+    "prior_credit": "Joel E. Cohen posed the conjecture and tabulated seven cousin-prime pairs for n = 12 on the same page. His printed N(8) = 12 clause requires at least eight pairs at n = 12, so that count gives a counterexample to the full conjecture. TrureTuring contributors certified the count and formalized the refutation in result29.",
+    "revision": "edd192d25258d8d650d5e55176b07e683a8cfb2b",
+    "sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951"
+  },
+  "source_digest": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951",
+  "sources": {
+    "README.md": {
+      "sha256": "486946b25aedfdfd3efe2fcf9f3e53a5a4f1df5edb9363aed0a97bb89b265951"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Data.Nat.Prime.Defs\n\nprivate local instance cohen29PrimeDecidable (p : ℕ) : Decidable (Nat.Prime p) :=\n  Nat.decidablePrime' p\n\n/-- Count consecutive primes at distance four with both primes strictly between the cubes. -/\ndef Cohen29Target.cousinPairCount (n : ℕ) : ℕ :=\n  ((Finset.Ico (n ^ 3 + 1) ((n + 1) ^ 3)).filter\n    (fun p => p + 4 < (n + 1) ^ 3 ∧ Nat.Prime p ∧ Nat.Prime (p + 4) ∧\n      ¬ Nat.Prime (p + 1) ∧ ¬ Nat.Prime (p + 2) ∧ ¬ Nat.Prime (p + 3))).card\n\n/-- Cohen, Conjecture 29, with both general assertions and all ten printed thresholds. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n, 2 ≤ n → 2 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ k, 1 ≤ k → ∃ N, ∀ n, N ≤ n → k ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 2 ≤ n → 1 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 2 ≤ n → 2 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 8 ≤ n → 3 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 9 ≤ n → 4 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 9 ≤ n → 5 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 9 ≤ n → 6 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 9 ≤ n → 7 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 12 ≤ n → 8 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 12 ≤ n → 9 ≤ Cohen29Target.cousinPairCount n) ∧\n  (∀ n, 12 ≤ n → 10 ≤ Cohen29Target.cousinPairCount n)\n",
+    "state": "preparing",
+    "target_digest": "b135b7cfe40d92d76c5c22c81714c2e3865ab6563431866a70a6b606b6b1dfca"
+  },
+  "target_id": "proposition"
+}
